@@ -1,0 +1,45 @@
+[package]
+name = "bedstage"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.84"
+description = "Minimal production reverse proxy built on Pingora — TLS, virtual hosting, auth, static files, rate limiting, health checks"
+license = "MIT"
+repository = "https://github.com/sl4ppleware/bedstage"
+homepage = "https://github.com/sl4ppleware/bedstage"
+readme = "README.md"
+keywords = ["proxy", "reverse-proxy", "pingora", "tls", "load-balancer"]
+categories = ["network-programming", "web-programming::http-server"]
+
+[dependencies]
+pingora = { version = "0.8", features = ["proxy", "openssl"] }
+arc-swap = "1"
+pingora-core = "0.8"
+pingora-http = "0.8"
+pingora-proxy = "0.8"
+pingora-error = "0.8"
+async-trait = "0.1"
+toml = "0.8"
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+clap = { version = "4", features = ["derive"] }
+openssl = { version = "0.10", features = ["vendored"] }
+ahash = "0.8"
+bytes = "1"
+bcrypt = "0.16"
+hmac = "0.12"
+sha2 = "0.10"
+base64 = "0.22"
+tokio = { version = "1", features = ["rt", "time", "macros", "fs", "io-util"] }
+signal-hook = "0.3"
+libc = "0.2"
+flate2 = "1"
+brotli = "7"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
